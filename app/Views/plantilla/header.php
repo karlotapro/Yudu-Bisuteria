@@ -159,9 +159,7 @@
           <li class="nav-item">
             <a class="nav-link fw-bold text-dark" href="<?= base_url('productos') ?>"><i class="fas fa-boxes me-1"></i> Inventario</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link fw-bold text-dark" href="<?= base_url('categorias') ?>"><i class="fas fa-tags me-1"></i> Categorías</a>
-          </li>
+          
         <?php else: ?>
           <li class="nav-item">
             <a class="nav-link fw-bold text-dark" href="<?= base_url('catalogo') ?>"><i class="fas fa-store me-1"></i> Catálogo</a>
