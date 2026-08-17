@@ -145,19 +145,59 @@
 <nav class="navbar navbar-expand-lg navbar-custom py-3 mb-4">
   <div class="container">
     <a class="navbar-brand fw-bold fs-3 text-dark d-flex align-items-center" href="<?= session()->get('id_rol') == 1 ? base_url('productos') : base_url('catalogo') ?>">
-        <span class="me-2" style="color: var(--rosa-vivo);"></span> YuDu <span style="color: var(--verde-fresco);" class="ms-1">Bisutería</span>
+        <span class="me-2" style="color: var(--rosa-vivo);">💎</span> YuDu <span style="color: var(--verde-fresco);" class="ms-1">Bisutería</span>
     </a>
     
-    <div class="d-flex align-items-center">
-      <?php if(session()->get('id_rol') == 1): ?>
-          <span class="badge bg-danger rounded-pill px-3 py-2 me-3 fs-6"><i class="fas fa-user-shield me-1"></i> Administrador</span>
-      <?php else: ?>
-          <span class="me-3 fw-bold text-dark"><i class="fas fa-smile me-1" style="color: var(--amarillo-brillante);"></i> ¡Hola, <?= session()->get('nombre') ?>!</span>
-      <?php endif; ?>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-      <a href="<?= base_url('login/salir') ?>" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">
-        <i class="fas fa-sign-out-alt me-1"></i>Salir
-      </a>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Enlaces de navegación según el rol -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+        <?php if(session()->get('id_rol') == 1): ?>
+          <li class="nav-item">
+            <a class="nav-link fw-bold text-dark" href="<?= base_url('productos') ?>"><i class="fas fa-boxes me-1"></i> Inventario</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-bold text-dark" href="<?= base_url('categorias') ?>"><i class="fas fa-tags me-1"></i> Categorías</a>
+          </li>
+        <?php else: ?>
+          <li class="nav-item">
+            <a class="nav-link fw-bold text-dark" href="<?= base_url('catalogo') ?>"><i class="fas fa-store me-1"></i> Catálogo</a>
+          </li>
+        <?php endif; ?>
+      </ul>
+
+      <!-- Sección derecha de la barra -->
+      <div class="d-flex align-items-center gap-3">
+        <?php if(session()->get('id_rol') == 1): ?>
+            <span class="badge bg-danger rounded-pill px-3 py-2 fs-6"><i class="fas fa-user-shield me-1"></i> Administrador</span>
+        <?php else: ?>
+            <span class="fw-bold text-dark"><i class="fas fa-smile me-1" style="color: var(--amarillo-brillante);"></i> ¡Hola, <?= session()->get('nombre') ?>!</span>
+            
+            <!-- BOTÓN DEL CARRITO CON CONTADOR -->
+            <?php 
+                $carrito = session()->get('carrito') ?? [];
+                $cantidadTotal = 0;
+                foreach($carrito as $item) {
+                    $cantidadTotal += $item['cantidad'];
+                }
+            ?>
+            <a href="<?= base_url('carrito') ?>" class="btn btn-verde rounded-pill position-relative px-3 py-2">
+                <i class="fas fa-shopping-cart me-1"></i> Carrito
+                <?php if($cantidadTotal > 0): ?>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        <?= $cantidadTotal ?>
+                    </span>
+                <?php endif; ?>
+            </a>
+        <?php endif; ?>
+
+        <a href="<?= base_url('login/salir') ?>" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold ms-2">
+          <i class="fas fa-sign-out-alt me-1"></i>Salir
+        </a>
+      </div>
     </div>
   </div>
 </nav>
