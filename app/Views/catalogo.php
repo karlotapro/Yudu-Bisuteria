@@ -35,8 +35,11 @@
                                 <span class="badge-precio">Q. <?= number_format($p['precio'], 2) ?></span>
                             </div>
 
+                            <!-- BOTÓN CONECTADO AL CARRITO -->
                             <?php if($p['stock'] > 0): ?>
-                                <button class="btn btn-rosa w-100 fw-bold"><i class="fas fa-shopping-cart me-2"></i>Añadir al Carrito</button>
+                                <a href="<?= base_url('carrito/agregar/' . $p['idProducto']) ?>" class="btn btn-rosa w-100 fw-bold">
+                                    <i class="fas fa-shopping-cart me-2"></i>Añadir al Carrito
+                                </a>
                             <?php else: ?>
                                 <button class="btn btn-secondary w-100 rounded-pill fw-bold" disabled>Agotado 😔</button>
                             <?php endif; ?>
