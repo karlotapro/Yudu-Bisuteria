@@ -1,6 +1,6 @@
 
 <footer class="text-center py-4 text-muted mt-5">
-    <small>© Karla Flores, Sofia Luna, Yudi Kahn & Yudi Retana</small>
+    <small>© Karla Flores, Sofia Luna, Dulce Kahn & Yudi Retana</small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
