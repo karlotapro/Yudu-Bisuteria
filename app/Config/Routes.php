@@ -20,3 +20,10 @@ $routes->get('productos/eliminar/(:num)', 'Productos::eliminar/$1');
 
 $routes->get('catalogo', 'Catalogo::index');
 $routes->get('catalogo', 'Catalogo::index');
+
+// Rutas del Carrito y Compra
+$routes->get('carrito', 'Carrito::index');
+$routes->get('carrito/agregar/(:num)', 'Carrito::agregar/$1');
+$routes->get('carrito/eliminar/(:num)', 'Carrito::eliminar/$1');
+$routes->get('carrito/finalizar', 'Carrito::finalizar');
+$routes->get('carrito/resumen/(:num)', 'Carrito::resumen/$1');
